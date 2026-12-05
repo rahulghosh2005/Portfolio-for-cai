@@ -151,9 +151,6 @@ header nav{grid-column:1;grid-row:1}header .tr{grid-column:3;justify-self:end;di
 .labhead{position:absolute;z-index:2;left:max(2.4vw,16px);right:max(2.4vw,16px);top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;pointer-events:none}
 .labhead h2,.labhead p{margin:0;font-weight:400}.labhead p{color:#7c80a8}
 #ascii{display:block;width:100%;height:min(70svh,560px);cursor:crosshair}
-.pills{position:fixed;left:18px;bottom:18px;z-index:55;display:flex;gap:8px}
-#ord{border:0;border-radius:999px;background:#0d0d12;color:#fff;padding:0 18px;min-height:44px;cursor:pointer;box-shadow:0 8px 24px -10px #0008}
-#ord:hover{background:var(--blue)}#ord{background:#f2f1ec;color:#0d0d12;border:1px solid #0d0d1222}#ord:hover{color:#fff}
 #st{position:fixed;inset:0;z-index:90;background:#07081a;color:#fff;display:none;grid-template-rows:auto auto 1fr auto;gap:14px;padding:14px max(2.4vw,16px) 28px;justify-items:center}
 #st.open{display:grid}
 .bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;width:min(100%,520px)}
@@ -180,7 +177,7 @@ header nav{grid-column:1;grid-row:1}header .tr{grid-column:3;justify-self:end;di
 .collab li a:hover{padding-left:14px;color:var(--blue)}
 .collab .nm{font-size:clamp(22px,2.6vw,36px);letter-spacing:-.03em;font-weight:500}
 .collab .rl{color:var(--mute)}.collab .ar{text-align:right}
-@media(max-width:600px){.collab li a{grid-template-columns:28px 1fr 24px}.collab .rl{display:none}.pills{bottom:84px;left:12px}}
+@media(max-width:600px){.collab li a{grid-template-columns:28px 1fr 24px}.collab .rl{display:none}}
 /* feature */
 .feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:end;padding:clamp(48px,7vw,110px) max(2.4vw,16px)}
 .feat img{width:100%;box-shadow:0 30px 70px -30px #0006}
@@ -270,7 +267,6 @@ footer p{margin:0}
   <div class="ring" id="ring" aria-label="3D view: drag to spin"><div class="rot" id="rot"></div></div>
 </section>
 <div id="peek" aria-hidden="true"></div>
-<div class="pills"><button type="button" id="ord" class="mono">List: Order ⇅</button></div>
 <svg id="peekline" aria-hidden="true"><line id="pl" x1="0" y1="0" x2="0" y2="0" opacity="0"/></svg>
 
 
@@ -435,9 +431,6 @@ try{const v=localStorage.getItem("caiView");if(v==="g"||v==="d")setV(v)}catch(_)
 {const C2=[["RPM","Raves per moment · events"],["Yuunme","Project"],["ejah","Music · videos"],["A4PRES","Music · videos"]];
 $("cl").innerHTML=C2.map(([n,r],i)=>`<li><a href="https://www.instagram.com/cai.ps/" data-cursor="↗"><span class="mono">${String.fromCharCode(65+i)}</span><span class="nm">${esc(n)}</span><span class="rl mono">${esc(r)}</span><span class="ar">↗</span></a></li>`).join("");}
 
-/* list order pill: order, reverse, shuffle */
-{const O=["Order","Reverse"];let o=0;const btn=$("ord");
-btn.onclick=()=>{o=(o+1)%2;btn.textContent=`List: ${O[o]} ⇅`;const rows=[...list.children].sort((a,b)=>+a.dataset.k-+b.dataset.k);if(o===1)rows.reverse();rows.forEach(r=>list.appendChild(r));const tiles=[...grid.children].sort((a,b)=>+a.dataset.k-+b.dataset.k);if(o===1)tiles.reverse();tiles.forEach(t=>grid.appendChild(t))};}
 }
 </script>
 </body>
